@@ -19,16 +19,43 @@ const ProjectCard = ({ index, project, onSelect }) => {
             onClick={() => onSelect(project)}
             className="relative cursor-pointer overflow-hidden border border-line bg-ink"
           >
-            {project.image && !imageError ? (
-              <Image
-                src={project.image}
-                alt={`Aperçu du projet ${project.title}`}
-                width={800}
-                height={500}
-                loading="lazy"
-                onError={() => setImageError(true)}
-                className="h-auto w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-              />
+            {project.isMobileShowcase && project.gallery?.length >= 3 && !imageError ? (
+              <div
+                className={`flex aspect-[16/10] w-full items-center justify-center gap-2.5 bg-gradient-to-br ${
+                  project.accentGradient || "from-blush/20 via-ink to-line"
+                } p-3 transition-transform duration-300 group-hover:scale-[1.03]`}
+              >
+                {project.gallery.slice(0, 3).map((item, idx) => (
+                  <div
+                    key={item.src}
+                    className={`relative h-full w-1/3 overflow-hidden rounded-md border border-white/10 bg-black/40 shadow-md ${
+                      idx === 1 ? "-translate-y-1" : "translate-y-1 opacity-95"
+                    }`}
+                  >
+                    <Image
+                      src={item.src}
+                      alt={item.caption || `Aperçu ${idx + 1} de ${project.title}`}
+                      width={260}
+                      height={520}
+                      loading="lazy"
+                      onError={() => setImageError(true)}
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </div>
+                ))}
+              </div>
+            ) : project.image && !imageError ? (
+              <div className="aspect-[16/10] w-full overflow-hidden">
+                <Image
+                  src={project.image}
+                  alt={`Aperçu du projet ${project.title}`}
+                  width={800}
+                  height={500}
+                  loading="lazy"
+                  onError={() => setImageError(true)}
+                  className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+              </div>
             ) : (
               <div
                 className={`flex aspect-[16/10] w-full items-center justify-center bg-gradient-to-br ${

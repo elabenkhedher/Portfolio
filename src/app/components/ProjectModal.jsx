@@ -1,13 +1,30 @@
 "use client";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 
 const ProjectModal = ({ project, onClose }) => {
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  const gallery =
+    project?.gallery && project.gallery.length > 0
+      ? project.gallery
+      : project?.image
+      ? [{ src: project.image, caption: `Aperçu de ${project.title}` }]
+      : [];
+
+  useEffect(() => {
+    setActiveSlide(0);
+  }, [project]);
+
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === "Escape") {
         onClose();
+      } else if (e.key === "ArrowRight" && gallery.length > 1) {
+        setActiveSlide((prev) => (prev + 1) % gallery.length);
+      } else if (e.key === "ArrowLeft" && gallery.length > 1) {
+        setActiveSlide((prev) => (prev - 1 + gallery.length) % gallery.length);
       }
     };
 
@@ -20,9 +37,11 @@ const ProjectModal = ({ project, onClose }) => {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [project, onClose]);
+  }, [project, onClose, gallery.length]);
 
   if (!project) return null;
+
+  const currentMedia = gallery[activeSlide] || gallery[0];
 
   return (
     <AnimatePresence>
@@ -98,25 +117,97 @@ const ProjectModal = ({ project, onClose }) => {
             {project.subtitle}
           </p>
 
-          {/* Project Preview Image */}
-          <div className="relative mt-6 overflow-hidden rounded-lg border border-line bg-ink">
-            {project.image ? (
-              <Image
-                src={project.image}
-                alt={`Aperçu de ${project.title}`}
-                width={800}
-                height={480}
-                className="h-auto max-h-[380px] w-full object-cover object-top"
-              />
-            ) : (
-              <div
-                className={`flex h-64 w-full items-center justify-center bg-gradient-to-br ${
-                  project.accentGradient || "from-blush/20 via-ink to-line"
-                }`}
-              >
-                <span className="font-mono text-sm tracking-widest text-paper-faint">
-                  {project.title}
-                </span>
+          {/* Project Preview Image / Gallery */}
+          <div className="mt-6">
+            <div className="relative overflow-hidden rounded-lg border border-line bg-ink">
+              {currentMedia ? (
+                <div
+                  className={`relative flex h-[280px] w-full items-center justify-center sm:h-[380px] ${
+                    project.isMobileShowcase
+                      ? `bg-gradient-to-br ${project.accentGradient || "from-blush/10 via-ink to-line"} p-3`
+                      : "bg-ink"
+                  }`}
+                >
+                  <Image
+                    src={currentMedia.src}
+                    alt={currentMedia.caption || `Aperçu de ${project.title}`}
+                    width={1000}
+                    height={640}
+                    className={`h-full w-full ${
+                      project.isMobileShowcase ? "object-contain" : "object-contain"
+                    }`}
+                  />
+
+                  {gallery.length > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setActiveSlide((prev) => (prev - 1 + gallery.length) % gallery.length)
+                        }
+                        aria-label="Capture précédente"
+                        className="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-line-strong bg-ink/85 text-paper backdrop-blur-sm transition-colors hover:border-blush hover:text-blush"
+                      >
+                        ‹
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setActiveSlide((prev) => (prev + 1) % gallery.length)
+                        }
+                        aria-label="Capture suivante"
+                        className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-line-strong bg-ink/85 text-paper backdrop-blur-sm transition-colors hover:border-blush hover:text-blush"
+                      >
+                        ›
+                      </button>
+                    </>
+                  )}
+                </div>
+              ) : (
+                <div
+                  className={`flex h-64 w-full items-center justify-center bg-gradient-to-br ${
+                    project.accentGradient || "from-blush/20 via-ink to-line"
+                  }`}
+                >
+                  <span className="font-mono text-sm tracking-widest text-paper-faint">
+                    {project.title}
+                  </span>
+                </div>
+              )}
+            </div>
+
+            {gallery.length > 1 && (
+              <div className="mt-3 space-y-2.5">
+                <div className="flex items-center justify-between gap-4 font-mono text-[11px] text-paper-dim">
+                  <span className="truncate">{currentMedia?.caption}</span>
+                  <span className="shrink-0 text-blush">
+                    {activeSlide + 1} / {gallery.length}
+                  </span>
+                </div>
+
+                <div className="flex gap-2 overflow-x-auto pb-1">
+                  {gallery.map((item, idx) => (
+                    <button
+                      key={item.src}
+                      type="button"
+                      onClick={() => setActiveSlide(idx)}
+                      aria-label={`Afficher la capture ${idx + 1}`}
+                      className={`relative h-12 w-16 shrink-0 overflow-hidden rounded border transition-all ${
+                        idx === activeSlide
+                          ? "border-blush ring-1 ring-blush"
+                          : "border-line opacity-65 hover:opacity-100"
+                      }`}
+                    >
+                      <Image
+                        src={item.src}
+                        alt={item.caption || `Miniature ${idx + 1}`}
+                        width={96}
+                        height={72}
+                        className="h-full w-full object-cover object-top"
+                      />
+                    </button>
+                  ))}
+                </div>
               </div>
             )}
           </div>

@@ -7,10 +7,241 @@ export const PROJECT_CATEGORIES = [
   { id: "all", label: "Tous" },
   { id: "web", label: "Web" },
   { id: "mobile", label: "Mobile" },
+  { id: "ia", label: "IA & Data" },
   { id: "desktop", label: "Desktop" },
 ];
 
 export const projectsData = [
+  {
+    id: "smartcity-insight-ai",
+    title: "SmartCity Insight AI",
+    subtitle: "Gestion urbaine intelligente, urgences & IA décisionnelle",
+    categoryBadge: "IA & Smart City",
+    categories: ["web", "ia"],
+    description:
+      "Plateforme distribuée de gestion urbaine pour le Nord-Est du Cap Bon : alertes routières temps réel (WebSockets), signalements citoyens avec floutage RGPD/INPDP (OpenCV), carte des risques ML et assistant IA décisionnel RAG.",
+    longDescription:
+      "Conçue pour le territoire Nord-Est du Cap Bon (Kélibia, Hammam El Ghezaz, El Haouaria, Dar Allouche, Kerkouane), SmartCity Insight AI relie citoyens, Protection Civile et responsables municipaux sur une architecture temps réel. Les signalements citoyens sont automatiquement anonymisés (floutage des visages et plaques via OpenCV et purge EXIF), regroupés spatialement et transmis par WebSockets au centre de commandement avec itinéraire d'intervention, prédiction des risques routiers (Random Forest), détection d'anomalies (Isolation Forest) et assistant IA décisionnel RAG anti-hallucination.",
+    features: [
+      "Centre de commandement Protection Civile avec alertes temps réel via WebSockets (Django Channels + Redis)",
+      "Espace participatif citoyen géolocalisé avec floutage automatique INPDP/RGPD (OpenCV) et purge EXIF",
+      "Centre Risk Map prédictif (Random Forest) et détection d'anomalies spatio-temporelles (Isolation Forest)",
+      "Assistant IA décisionnel RAG (Gemini) ancré sur les données réelles d'accidents, trafic et casernes",
+      "Tableau de bord municipal analytique avec carte de chaleur, suivi des chantiers et contrôle d'accès RBAC (JWT)",
+    ],
+    stack: [
+      "Django",
+      "React",
+      "TypeScript",
+      "PostgreSQL / PostGIS",
+      "WebSockets",
+      "Redis",
+      "OpenCV",
+      "Scikit-learn",
+      "Gemini RAG",
+    ],
+    gitUrl: "https://github.com/ikramraboudi/smartcity-insight-ai",
+    previewUrl: null,
+    image: "/images/projects/smartcity/01-protection-civile.jpg",
+    gallery: [
+      {
+        src: "/images/projects/smartcity/01-protection-civile.jpg",
+        caption: "Centre de commandement Protection Civile & itinéraire d'intervention rapide",
+      },
+      {
+        src: "/images/projects/smartcity/02-risk-map.png",
+        caption: "Centre Risk Map — évaluation prédictive multi-sources du risque routier",
+      },
+      {
+        src: "/images/projects/smartcity/03-assistant-rag.jpg",
+        caption: "Assistant IA Décisionnel (RAG strict anti-hallucination)",
+      },
+      {
+        src: "/images/projects/smartcity/04-dashboard-municipal.png",
+        caption: "Tableau de bord du Responsable Municipal — KPIs, heatmap & chantiers",
+      },
+      {
+        src: "/images/projects/smartcity/05-espace-citoyen-signaler.png",
+        caption: "Espace Participatif Citoyen — signalement géolocalisé & floutage INPDP",
+      },
+      {
+        src: "/images/projects/smartcity/06-espace-citoyen-carte.png",
+        caption: "Carte citoyenne & suivi d'avancement des signalements en temps réel",
+      },
+    ],
+    accentGradient: "from-sky-950/60 via-ink to-cyan-900/30",
+  },
+  {
+    id: "cliniclear-ai",
+    title: "CliniClear AI",
+    subtitle: "Assistant santé Android offline-first : OCR, IA & fiche SOAP",
+    categoryBadge: "Mobile Santé & IA",
+    categories: ["mobile", "ia"],
+    isMobileShowcase: true,
+    description:
+      "Application Android (Kotlin, Jetpack Compose) offline-first : scan OCR de bilans sanguins et ordonnances (Google ML Kit), structuration LLM (Gemini API) avec parseurs de secours hors-ligne, interactions médicamenteuses (OpenFDA) et fiche SOAP en PDF.",
+    longDescription:
+      "CliniClear AI aide les patients à comprendre leurs bilans biologiques et à préparer leurs consultations médicales en toute confidentialité grâce à un stockage local Room chiffré (SQLCipher). L'application combine reconnaissance optique sur l'appareil (Google ML Kit), structuration et vulgarisation via Gemini API (avec parseurs de secours hors-ligne), cartographie anatomique interactive des douleurs, alertes d'interactions médicamenteuses via l'API OpenFDA et export d'une synthèse médicale pré-consultation au format SOAP en PDF.",
+    features: [
+      "Numérisation OCR sur l'appareil (Google ML Kit) d'analyses papier, photos et PDF de laboratoire",
+      "Structuration et vulgarisation des biomarqueurs par LLM (Gemini API) avec parseurs de secours hors-ligne",
+      "Détection des interactions et rappels médicamenteux via l'API OpenFDA et WorkManager",
+      "Cartographie anatomique interactive pour consigner les symptômes et l'intensité de la douleur",
+      "Génération et partage d'une synthèse clinique SOAP en PDF, base Room chiffrée (SQLCipher) & Hilt",
+    ],
+    stack: [
+      "Kotlin",
+      "Jetpack Compose",
+      "Google ML Kit",
+      "Gemini API",
+      "Room / SQLCipher",
+      "Hilt",
+      "OpenFDA API",
+    ],
+    gitUrl: "https://github.com/elabenkhedher/CliniClear-AI-",
+    previewUrl: null,
+    image: "/images/projects/cliniclear/01-dashboard.png",
+    gallery: [
+      {
+        src: "/images/projects/cliniclear/01-dashboard.png",
+        caption: "Tableau de bord clinique — résumé santé, bilans récents & alertes actives",
+      },
+      {
+        src: "/images/projects/cliniclear/04-scanner-ocr.png",
+        caption: "Scanner un bilan médical — OCR Google ML Kit (photo, PDF, galerie)",
+      },
+      {
+        src: "/images/projects/cliniclear/02-carte-douleur.jpg",
+        caption: "Suivi des symptômes — squelette anatomique interactif & journal des douleurs",
+      },
+      {
+        src: "/images/projects/cliniclear/03-synthese-soap.png",
+        caption: "Synthèse médicale pré-consultation au format SOAP prête à partager",
+      },
+    ],
+    accentGradient: "from-emerald-950/60 via-ink to-teal-900/30",
+  },
+  {
+    id: "dokan-delivery",
+    title: "Dokan Delivery",
+    subtitle: "Application mobile livreur e-commerce & suivi temps réel",
+    categoryBadge: "Application Mobile Flutter",
+    categories: ["mobile"],
+    isMobileShowcase: true,
+    description:
+      "Application mobile Flutter dédiée aux livreurs e-commerce Dokan : notifications push (FCM), scan QR d'enlèvement de stock, gestion de tournée, navigation GPS en direct et validation de livraison par QR Code client.",
+    longDescription:
+      "Développée en Flutter / Dart et adossée à Firebase (Authentication, Cloud Firestore, Cloud Messaging, Cloud Functions v2), Dokan Delivery digitalise le flux complet du livreur. De l'enlèvement des colis en entrepôt par scan QR jusqu'à la clôture de tournée, l'application suit la charge du véhicule en temps réel, notifie les nouvelles affectations, facilite le contact client, valide la remise par QR Code client (avec code oral de secours) et gère les déclarations d'échec motivé.",
+    features: [
+      "Notifications push haute priorité et locales via Firebase Cloud Messaging & Cloud Functions v2",
+      "Enlèvement de stock par scan QR Code et suivi en direct de la capacité/charge du véhicule",
+      "Cycle complet de tournée : acceptation, refus, navigation GPS en direct, appel/SMS et clôture",
+      "Validation sécurisée de la livraison par QR Code client (avec code de secours) et notation",
+      "Gestion des incidents (échec motivé), historique filtrable, planning horaire et profil livreur",
+    ],
+    stack: ["Flutter", "Dart", "Firebase", "Cloud Firestore", "FCM", "Cloud Functions"],
+    gitUrl: "https://github.com/elabenkhedher/Dokan_Delivery",
+    previewUrl: null,
+    image: "/images/projects/dokan/03-accueil.jpeg",
+    gallery: [
+      {
+        src: "/images/projects/dokan/01-splash.png",
+        caption: "Splash screen animé — Dokan Delivery Espace Livreur",
+      },
+      {
+        src: "/images/projects/dokan/03-accueil.jpeg",
+        caption: "Dashboard livreur — enlèvement stock, charge du véhicule & activité",
+      },
+      {
+        src: "/images/projects/dokan/04-enlevement-stock.jpeg",
+        caption: "Enlèvement de stock requis — scan du bon de stock avant tournée",
+      },
+      {
+        src: "/images/projects/dokan/05-demarrer-tournee.jpeg",
+        caption: "Démarrage de la tournée après scan de validation d'enlèvement",
+      },
+      {
+        src: "/images/projects/dokan/06-commandes.jpeg",
+        caption: "Liste des commandes avec filtres (Toutes, Tournée active, Terminées)",
+      },
+      {
+        src: "/images/projects/dokan/07-detail-commande.jpeg",
+        caption: "Détail commande — navigation GPS en direct & actions contact client",
+      },
+      {
+        src: "/images/projects/dokan/08-qr-validation.jpeg",
+        caption: "Validation de la livraison par scan QR Code client & code de secours",
+      },
+      {
+        src: "/images/projects/dokan/09-succes-evaluation.png",
+        caption: "Confirmation de livraison réussie & évaluation attribuée par le client",
+      },
+      {
+        src: "/images/projects/dokan/10-cloture-tournee.png",
+        caption: "Clôture de tournée 100 % terminée avec suivi cartographique",
+      },
+      {
+        src: "/images/projects/dokan/11-declarer-echec.png",
+        caption: "Formulaire de déclaration d'échec de livraison motivé",
+      },
+      {
+        src: "/images/projects/dokan/12-historique.jpeg",
+        caption: "Historique des commandes livrées et retours / échecs",
+      },
+      {
+        src: "/images/projects/dokan/13-horaires.jpeg",
+        caption: "Suivi des horaires et planning de service du livreur",
+      },
+      {
+        src: "/images/projects/dokan/14-profil.jpeg",
+        caption: "Profil livreur & informations du véhicule",
+      },
+    ],
+    accentGradient: "from-teal-950/60 via-ink to-emerald-900/30",
+  },
+  {
+    id: "bi-tourisme-hotellerie",
+    title: "Projet BI Hôtelier — Tourisme & Hôtellerie",
+    subtitle: "Tableaux de bord décisionnels Power BI en constellation",
+    categoryBadge: "Business Intelligence",
+    categories: ["ia"],
+    description:
+      "Trois tableaux de bord décisionnels Power BI pour l'analyse des performances hôtelières (Exécutif, Réservations & Canaux, Expérience Client & Avis), construits sur un modèle dimensionnel en constellation.",
+    longDescription:
+      "Solution de Business Intelligence dédiée à l'analyse des performances d'un groupe hôtelier sur la période 2024–2025. Fondé sur un modèle dimensionnel en constellation (3 tables de faits : Réservations, Occupation mensuelle, Avis ; 4 dimensions : Chambre, Client, Date, Partenaire), le rapport Power BI permet aux décideurs de piloter le RevPAR, l'ADR, les taux d'occupation et d'annulation par canal de distribution ainsi que la satisfaction client multi-plateformes.",
+    features: [
+      "Modèle dimensionnel en constellation (Fact_Reservations, Fact_Occupation_Mensuelle, Fact_Avis & 4 dimensions)",
+      "Tableau de bord exécutif : ADR, RevPAR, revenu hébergement (73,08M) par région, hôtel et type de chambre",
+      "Analyse Réservations & Canaux : 115K réservations, taux d'annulation par canal et CA perdu",
+      "Expérience Client, Fidélité & Avis : analyse de sentiment par thème, carte d'origine et plateformes d'avis",
+      "Segments interactifs multi-critères (région, catégorie de canal, année, saison) et réinitialisation globale",
+    ],
+    stack: [
+      "Power BI",
+      "DAX",
+      "Modèle en Constellation",
+      "Business Intelligence",
+      "Excel / CSV",
+    ],
+    gitUrl: "https://github.com/elabenkhedher/Tourisme-et-Hotellerie",
+    previewUrl: null,
+    image: "/images/projects/bi-hotelier/01-executif.jpg",
+    gallery: [
+      {
+        src: "/images/projects/bi-hotelier/01-executif.jpg",
+        caption: "Page 1 — Tableau de bord exécutif : ADR, RevPAR & performance hôtelière",
+      },
+      {
+        src: "/images/projects/bi-hotelier/02-reservations-canaux.png",
+        caption: "Page 2 — Réservations & Canaux : taux d'annulation, formules & partenaires",
+      },
+      {
+        src: "/images/projects/bi-hotelier/03-experience-client.png",
+        caption: "Page 3 — Expérience Client, Fidélité & Avis : sentiment & origine clients",
+      },
+    ],
+    accentGradient: "from-indigo-950/60 via-ink to-blue-900/30",
+  },
   {
     id: "plateforme-coranique",
     title: "Plateforme Pédagogique Coranique",

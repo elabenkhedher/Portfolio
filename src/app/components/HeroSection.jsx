@@ -7,9 +7,9 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const roles = [
   "Stage PFE — Fév 2027",
-  "Développeuse Full Stack (Symfony / React / Node.js)",
+  "Développeuse Full Stack (Symfony / React / IA)",
   "Présidente Club T'SCAI",
-  "Architecte Web & Mobile (Django, Flutter)",
+  "Mobile & IA (Kotlin, Flutter, Django, Power BI)",
 ];
 
 const HeroSection = () => {
@@ -71,9 +71,10 @@ const HeroSection = () => {
                 👋
               </span>{" "}
               Étudiante en 3ème année de Licence DSI à l&apos;ISET de Kélibia et Présidente du club T&apos;SCAI.
-              Je développe principalement avec Symfony, React/Next.js, Node.js et Django, et j&apos;accorde une importance
+              Je développe principalement avec Symfony, React/Next.js, Node.js et Django, tout en concevant des applications
+              mobiles (Kotlin, Flutter) et des solutions IA &amp; Business Intelligence. J&apos;accorde une importance
               primordiale aux applications solides, lisibles et soignées. Je recherche un stage de fin d&apos;études (PFE)
-              de 4 à 6 mois dès février 2027.
+              de 4 mois dès février 2027.
             </p>
 
             <div className="mt-10 flex flex-wrap items-center gap-4">

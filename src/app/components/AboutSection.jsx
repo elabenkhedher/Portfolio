@@ -14,11 +14,14 @@ const details = [
       "Node.js",
       "Django / DRF",
       "Python",
-      "Java / JavaFX",
+      "Kotlin / Jetpack Compose",
       "Flutter",
-      "SQL",
-      "MongoDB",
-      "Tailwind CSS",
+      "Java / JavaFX",
+      "IA / RAG / ML Kit",
+      "Power BI",
+      "PostgreSQL / PostGIS",
+      "MySQL / MongoDB",
+      "Firebase",
       "Docker",
     ],
   },
@@ -111,12 +114,13 @@ const AboutSection = () => {
               </p>
               <p className="mt-5 text-lg leading-relaxed text-paper-dim">
                 Au quotidien, je conçois des solutions avec Symfony, React/Next.js, Node.js et Django,
-                tout en explorant le développement mobile avec Flutter et les applications de bureau avec JavaFX.
+                tout en développant des applications mobiles (Kotlin / Jetpack Compose, Flutter), des systèmes
+                d&apos;intelligence artificielle (ML, RAG, OCR, vision par ordinateur) et des tableaux de bord décisionnels Power BI.
                 Présidente du club T&apos;SCAI, j&apos;aime la dynamique d&apos;équipe, la clarté dans la communication,
                 et je préfère toujours livrer un code soigné, maintenable et testé plutôt qu&apos;une solution rapide et fragile.
               </p>
               <p className="mt-5 text-base leading-relaxed text-blush">
-                ✦ Actuellement à la recherche d&apos;un stage de fin d&apos;études (PFE) de 4 à 6 mois à partir de février 2027.
+                ✦ Actuellement à la recherche d&apos;un stage de fin d&apos;études (PFE) de 4 mois à partir de février 2027.
               </p>
             </div>
 

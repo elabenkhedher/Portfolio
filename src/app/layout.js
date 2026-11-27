@@ -20,6 +20,10 @@ export const metadata = {
     "React",
     "Django REST",
     "Flutter",
+    "Kotlin",
+    "Jetpack Compose",
+    "Power BI",
+    "Intelligence Artificielle",
     "JavaFX",
     "Symfony",
     "Tunisie",
@@ -33,7 +37,7 @@ export const metadata = {
     url: "https://elabenkhedher.vercel.app",
     title: "Elaa Ben Khedher — Full-stack Developer",
     description:
-      "Portfolio de Elaa Ben Khedher : découvrez mes projets web, mobile et desktop (Plateforme Coranique, Système RH Intelligent JavaFX, QuizMaster, MediCare Hub).",
+      "Portfolio de Elaa Ben Khedher : découvrez mes projets web, mobile, IA & BI (SmartCity Insight AI, CliniClear AI, Dokan Delivery, BI Hôtelier, MediCare Hub).",
     siteName: "Elaa Ben Khedher Portfolio",
     images: [
       {

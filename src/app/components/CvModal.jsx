@@ -58,7 +58,7 @@ const CvModal = ({ isOpen, onClose }) => {
                   Curriculum Vitae — Ela BEN KHEDHER
                 </h2>
                 <p className="font-mono text-xs uppercase tracking-wider text-blush">
-                  Stage de fin d&apos;études (PFE) · Février 2027
+                  Stage de fin d&apos;études (PFE) · Développeuse Full Stack (Symfony / React / IA) · Février 2027
                 </p>
               </div>
             </div>
@@ -130,16 +130,56 @@ const CvModal = ({ isOpen, onClose }) => {
                   Profil & Objectif
                 </h3>
                 <p className="mt-2 text-paper-dim leading-relaxed">
-                  Étudiante en 3ème année de Licence en Technologies de l&apos;Informatique (DSI) à l&apos;ISET de Kélibia,
-                  passionnée par le développement web et l&apos;architecture logicielle. Je maîtrise Symfony/PHP, React/Next.js, Node.js,
-                  Django et Java. Présidente du club T&apos;SCAI, je recherche un stage de fin d&apos;études (PFE) de 4 à 6 mois
-                  à partir de février 2027.
+                  Étudiante en 3e année de Licence en Technologies de l&apos;Informatique (DSI) à l&apos;ISET de Kélibia,
+                  passionnée par le développement web et l&apos;architecture logicielle. Maîtrise de Symfony/PHP, React/Next.js,
+                  Node.js, Django et Java ; conception de plusieurs applications web et mobiles complètes. Présidente du club
+                  T&apos;SCAI, à la recherche d&apos;un stage de fin d&apos;études (PFE) de 4 mois à partir de février 2027
+                  pour intégrer une équipe agile et concevoir des solutions performantes.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-4 text-xs font-mono text-paper-faint">
-                  <span>📍 Nabeul / Kélibia, Tunisie</span>
+                  <span>📍 Nabeul, Tunisie</span>
                   <span>📞 +216 96 079 666</span>
                   <span>✉️ elabenkedher@gmail.com</span>
                 </div>
+              </div>
+
+              {/* Projets académiques phares */}
+              <div className="rounded-xl border border-line bg-ink p-5">
+                <h3 className="font-mono text-xs uppercase tracking-widest text-blush">
+                  Projets académiques
+                </h3>
+                <ul className="mt-3 space-y-2 text-xs text-paper-dim">
+                  <li className="flex items-start gap-2">
+                    <span className="text-blush">✦</span>
+                    <span>
+                      <strong className="text-paper">SmartCity Insight AI</strong> – plateforme de gestion urbaine intelligente en temps réel intégrant l&apos;IA et la cartographie interactive (Django, React, PostgreSQL/PostGIS, Google Maps API).
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-blush">✦</span>
+                    <span>
+                      <strong className="text-paper">CliniClear AI</strong> – application Android de scan de bilans sanguins et ordonnances : OCR sur l&apos;appareil (ML Kit), LLM (Gemini API), interactions médicamenteuses, fiche SOAP PDF (Kotlin, Jetpack Compose, Room chiffrée, Hilt).
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-blush">✦</span>
+                    <span>
+                      <strong className="text-paper">Dokan</strong> – application mobile e-commerce avec développement de l&apos;application livreur (Flutter, Firebase).
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-blush">✦</span>
+                    <span>
+                      <strong className="text-paper">Projet BI hôtelier</strong> – trois tableaux de bord décisionnels pour l&apos;analyse des performances hôtelières sur un modèle dimensionnel en constellation (Power BI).
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-blush">✦</span>
+                    <span>
+                      <strong className="text-paper">Autres réalisations</strong> – KbadhaPay (Symfony 7, SQL), CovoISET (Symfony, MongoDB), Plateforme pédagogique coranique (Django REST, Next.js, Flutter), Système RH intelligent (JavaFX), QuizMaster (PHP).
+                    </span>
+                  </li>
+                </ul>
               </div>
 
               {/* Expériences */}
@@ -154,8 +194,8 @@ const CvModal = ({ isOpen, onClose }) => {
                     </p>
                     <p className="font-mono text-xs text-paper-faint">Janvier 2026</p>
                     <p className="mt-1 text-xs text-paper-dim">
-                      Conception et développement complet de MediCare Hub (6 modules : RBAC 4 rôles, authentification, consultations, ordonnances).
-                      Technologies : Django 5, DRF, Next.js 14, TypeScript, Tailwind CSS, Docker, MinIO. Rédaction d&apos;un rapport de stage de 38 pages.
+                      Conduite en autonomie de MediCare Hub, plateforme web de gestion de cabinet médical, sur tout le cycle de développement (analyse, conception, réalisation, tests).
+                      Technologies : Django 5, Django REST Framework, Next.js, TypeScript, Tailwind CSS, shadcn/ui, Docker, MinIO, Git / GitHub, Firebase, WebSockets.
                     </p>
                   </div>
 
@@ -165,7 +205,7 @@ const CvModal = ({ isOpen, onClose }) => {
                     </p>
                     <p className="font-mono text-xs text-paper-faint">Janvier 2025</p>
                     <p className="mt-1 text-xs text-paper-dim">
-                      Développement d&apos;un mini-projet web et découverte du cycle complet de réalisation logiciel.
+                      Participation au développement d&apos;un mini-projet web et découverte du cycle complet de réalisation d&apos;une application.
                     </p>
                   </div>
                 </div>
